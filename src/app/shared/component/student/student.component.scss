@@ -1,0 +1,26 @@
+@import "~bootstrap/dist/css/bootstrap.min.css";
+
+
+.container{
+  background-color: rgb(250, 215, 235);
+}
+.gana{
+text-align: center;
+color: red;
+}
+
+button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+mat-card{
+  background-color: #000;
+  color: #fff;
+}
+td,tr{
+  color: #fff;
+}
+

@@ -1,0 +1,92 @@
+<h2 class="text-center">STUDENT_CRUD</h2>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4 mt-3">
+            <mat-card>
+            <!-- <div class="card">
+                <div class="card-body"> -->
+                    <div class="form-group">
+           <label for="fname"><b>First Name</b></label>
+            <input type="text" class="form-control"  #fnamestd >
+                    </div>
+                      <div class="form-group">
+           <label for="lname"><b>Last Name</b></label>
+            <input type="text" class="form-control"  #lnamestd >
+                    </div>
+                      <div class="form-group">
+           <label for="email"><b>Email</b></label>
+            <input type="text" class="form-control"  #emailstd >
+                    </div>
+                      <div class="form-group">
+           <label for="contact"><b>Contact</b></label>
+            <input type="text" class="form-control"  #contactstd >
+                    </div>
+                     <div class="form-group">
+           <label for="isActive"><b>IsActive</b></label>
+
+           <select type="text"  class="form-control" >
+  <option disabled selected>select option</option>
+  <option >Yes</option>
+  <option >No</option>
+  </select>
+                    </div>
+
+                    <button *ngIf="!isInEditMode" class="btn btn-outline-primary btn-block" (click)="onAddstd()">ADD Std</button>
+                    <button  *ngIf="isInEditMode"  class="btn btn-outline-danger btn-block" (click)="onUpdate()">Update Std</button>
+            
+                <!-- </div>
+            </div> -->
+            </mat-card>
+        </div>
+          <div class="col-md-8 mt-3 ">
+            <mat-card class="table-responsive">
+       
+                <table class="table table-bordered text-center " >
+                    <thead>
+                        <tr >
+                            <th>SR.NO</th>
+                            <th>fname</th>
+                            <th>lname</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>is Active</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let std of stdArr; let i=index">
+                            <td>{{i + 1}}</td>
+                            <td>{{std.fname}}</td>
+                            <td>{{std.lname}}</td>
+                            <td>{{std.email}}</td>
+                            <td>{{std.contact}}</td>
+                            <td>
+                                <span [ngClass]="std.isActive ? 'badge bg-success' :  'badge bg-danger'" class="badge text-white">
+                                
+                                {{std.isActive? 'Yes':'No'}}
+                                </span>
+                            </td>
+
+                            
+                            <td>
+                                <button  mat-mini-fab color="primary" (click)="onEdit(std)">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                            </td>
+                            <td>
+                            <button mat-mini-fab  color="warn"   (click)="onRemove(i)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                   
+                    
+
+                </table>
+                </mat-card>
+          
+        </div>
+    </div>
+</div>

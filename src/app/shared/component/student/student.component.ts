@@ -9,10 +9,7 @@ import { SnackBarService } from '../../services/snackbar.service';
 })
 export class StudentComponent implements OnInit {
 isActive:boolean=true
-  // isActive:this.boolean;
-  // isAvailable !:boolean
-  // Fname !:string
-  // stdId !:string
+  
   
 
 isInEditMode:boolean=false;
@@ -32,7 +29,6 @@ isInEditMode:boolean=false;
 
   ngOnInit(): void {
 
-    // this.isAvailable= Math.random() >= .5 ? true : false
   }
 
 
@@ -82,7 +78,6 @@ onAddstd(){
   let lname=this.lnameRef.nativeElement.value;
   let email=this.emailRef.nativeElement.value;
   let contact=this.contactRef.nativeElement.value;
-  // let isActiveVal = this.isActiveRef.nativeElement.value === 'true';
 
   if(fname && lname && email && contact){
 
@@ -102,15 +97,9 @@ onAddstd(){
     this.lnameRef.nativeElement.value='';
     this.emailRef.nativeElement.value='';
     this.contactRef.nativeElement.value='';
-    // this.isActiveRef.nativeElement.value='';
     
   }
-//         aregument                                     2nd action button
-  // this._snackBar.open(' The student is Added successfully !!!','close',{
-  //   duration:3000, //timer
-  //   horizontalPosition:'left', 
-  //   verticalPosition:'top'
-  // })
+
   this._snackBar.openSnackBar('The student is Added successfully!!')
 }
 
@@ -122,7 +111,6 @@ this.fnameRef.nativeElement.value=gn.fname;
 this.lnameRef.nativeElement.value=gn.lname;
 this.emailRef.nativeElement.value=gn.email;
 this.contactRef.nativeElement.value=gn.contact;
-// this.isActiveRef.nativeElement.value=gn.isActive;
 
 }
 
